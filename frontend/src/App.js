@@ -68,6 +68,23 @@ export default function App() {
     }
   };
 
+  // Update task text (Edit feature)
+  const handleUpdateText = async (id, newText) => {
+    // Optimistic update
+    setTasks(prev => prev.map(t => t._id === id ? { ...t, text: newText } : t));
+    try {
+      const res = await fetch(`${API}/tasks/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: newText }),
+      });
+      if (!res.ok) throw new Error();
+    } catch {
+      // Rollback on failure
+      fetchTasks();
+    }
+  };
+
   // Delete task
   const handleDelete = async (id) => {
     // Optimistic update
@@ -175,16 +192,29 @@ export default function App() {
             </div>
           )}
 
-          {active.map(task => (
-            <TaskItem
-              key={task._id}
-              task={task}
-              isNew={task._id === newTaskId}
-              onToggle={handleToggle}
-              onDelete={handleDelete}
-            />
-          ))}
+          {/* For Active Tasks */}
+{active.map(task => (
+  <TaskItem
+    key={task._id}
+    task={task}
+    isNew={task._id === newTaskId}
+    onToggle={handleToggle}
+    onDelete={handleDelete}
+    onUpdateText={handleUpdateText} // Add this line
+  />
+))}
 
+{/* For Completed Tasks */}
+{done.map(task => (
+  <TaskItem
+    key={task._id}
+    task={task}
+    isNew={false}
+    onToggle={handleToggle}
+    onDelete={handleDelete}
+    onUpdateText={handleUpdateText} // Add this line
+  />
+))}
           {done.length > 0 && (
             <>
               <div className="section-header">
