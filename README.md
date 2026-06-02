@@ -6,6 +6,7 @@ A beautiful full-stack task and productivity management system built with the ME
 
 ## 🚀 Features
 - ➕ **Dynamic Task Management:** Add new tasks, toggle execution status, or delete items instantly.
+- ✏️ **Inline Text Editing:** Seamlessly edit and update task details with live persistence directly inside your database[cite: 3].
 - 🔥 **Gamified Analytics:** Live progress bars tracking completion percentages alongside active day-streak indicators.
 - 🎯 **Advanced Filter & Sort:** Filter task matrices smoothly by completion status or priority tiers, or sort by urgency/timeline.
 - 📅 **Smart Due Dates:** Automated date parsing engine flagging cards directly as *Today*, *Tomorrow*, or *Overdue*.
@@ -36,22 +37,17 @@ taskflow/
     │   ├── App.css           # Global custom theme rules
     │   └── index.js          # DOM rendering bridge
     └── package.json          # Client-side dependencies
-
-    ## ⚙️ Setup & Installation
-
-### Backend Configuration
-```bash
+⚙️ Setup & Installation
+Backend Configuration
+Bash
 cd backend
 npm install
 # Ensure you create your .env file with PORT and MONGO_URI
 npm start
-
-
-##Frontend Configuration
-    Bash
-    cd frontend
-    npm install
-    npm start
-
+Frontend Configuration
+Bash
+cd frontend
+npm install
+npm start
 🔗 Links
-    GitHub Repository: https://github.com/RagapriyaGunasekaran/taskflow
+GitHub Repository: https://github.com/RagapriyaGunasekaran/taskflow-week3
